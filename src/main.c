@@ -405,6 +405,7 @@ static Music chargerMusiqueMp3SansCoupure(const char *chemin, unsigned char **so
 }
 
 static void chargerRessources(void) {
+#ifndef __APPLE__   // sur Mac, les fenetres n'ont pas d'icone
     // Icone de fenetre
     const char *fichierIcone = cheminRessource("Icon.png");
     if (FileExists(fichierIcone)) {
@@ -415,6 +416,7 @@ static void chargerRessources(void) {
             UnloadImage(icone);
         }
     }
+#endif
 
     // Planche de sprites principale & masque circulaire
     const char *fichierPlanche = cheminRessource("DS DSi - New Super Mario Bros - Wanted.png");
@@ -489,7 +491,10 @@ static void chargerRessources(void) {
     const char *fichierSupe = cheminRessource("SupeDS.ttf");
     if (FileExists(fichierSupe)) {
         // 224 caracteres (32..255) pour inclure tous les accents francais
-        policeSupeDS = LoadFontEx(fichierSupe, 64, NULL, 224);
+        // Sauf '$', jamais affiche : il depasse la taille de la police et raylib s'en plaint
+        int caracteres[223], nombre = 0;
+        for (int c = 32; c < 256; c++) if (c != '$') caracteres[nombre++] = c;
+        policeSupeDS = LoadFontEx(fichierSupe, 64, caracteres, nombre);
         SetTextureFilter(policeSupeDS.texture, TEXTURE_FILTER_BILINEAR);
         aPoliceSupe = (policeSupeDS.texture.id > 0);
     }
