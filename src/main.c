@@ -951,7 +951,7 @@ static void dessinerRegles(Vector2 souris) {
     const float cx = LARG_PANNEAU + LARG_JEU * 0.5f;
     const Color jaune = { 255, 220, 48, 255 };
     dessinerTexteContour(policeSupeDS, aPoliceSupe, "RÈGLES", cx, 60, 64, jaune, BLACK, 4.0f, 1);
-    dessinerTexteContour(policeSupeDS, aPoliceSupe, "Regarde l'affiche à gauche : c'est le personnage recherché.",
+    dessinerTexteContour(policeSupeDS, aPoliceSupe, "L'affiche à gauche indique le personnage recherché.",
                          cx, 170, 24, RAYWHITE, BLACK, 2.5f, 1);
     dessinerTexteContour(policeSupeDS, aPoliceSupe, "Trouve-le dans la foule et clique dessus",
                          cx, 206, 24, RAYWHITE, BLACK, 2.5f, 1);
@@ -1096,7 +1096,8 @@ int main(void) {
         Vector2 souris = GetMousePosition();
         souris.x = (souris.x - decalage.x) / echelle; souris.y = (souris.y - decalage.y) / echelle;
         int clic = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
-        int valider = clic || IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE);
+        // Sur l'ecran titre, un clic ne compte que sur le bouton (voir clicCommencer)
+        int valider = (clic && etat != E_TITRE) || IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE);
 
         int clicMuet = (etat != E_TITRE && clic && souris.x >= LARG_VIRT - 64 && souris.x <= LARG_VIRT && souris.y >= 0 && souris.y <= 64);
         // La cible peut se trouver sous l'icone du son : elle passe alors en priorite
@@ -1213,13 +1214,13 @@ int main(void) {
                         score++;
                         tempsRestant = fminf(TEMPS_MAX, fmaxf(tempsRestant, 0) + TEMPS_BONUS);
                         posTrouvee = (Vector2){ LARG_PANNEAU + visages[cible].x, visages[cible].y };
-                        PlaySound(sonTrouve);
-                        if (score % 5 == 0) {
+                        if (score % 5 == 0) {   // un seul son : celui de l'empilage remplace celui de l'etoile
                             empilageEnCours = 1;
                             tempsEmpilage = 0.0f;
                             PlaySound(sonEmpilage);
                         } else {
                             empilageEnCours = 0;
+                            PlaySound(sonTrouve);
                         }
                         etat = E_TROUVE; t = 0;
                         break;
