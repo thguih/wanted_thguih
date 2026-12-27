@@ -1,0 +1,31 @@
+# Secrets et reglages locaux
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Compilation (contient aussi des chemins personnels et raylib telecharge)
+/build*/
+/cmake-build-*/
+/out/
+CMakeUserPresets.json
+compile_commands.json
+*.o
+*.obj
+*.exe
+!/Wanted-Windows.exe
+/Wanted-Linux
+*.app/
+*.dSYM/
+
+# Sauvegarde du joueur
+record.txt
+
+# Systeme et editeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.vs/
+.idea/
+.cache/
